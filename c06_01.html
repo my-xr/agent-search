@@ -1,0 +1,51 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>宁德时代（CATL） · 制造业智能体应用调研</title><style>:root{--bg:#f6f4ef;--fg:#1d2327;--mut:#5d676e;--card:#fff;--line:#d9d4c7;--acc:#0b5d6b;--ok:#1f7a4d;--mid:#b26a00;--no:#7a7f85}@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e8e6df;--mut:#9aa5ab;--card:#1c2226;--line:#2f393f;--acc:#5cc2d1;--ok:#5fd09a;--mid:#e5a54b;--no:#9aa0a6}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}header .in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}header a{color:var(--fg);text-decoration:none;font-weight:600}header a.s{color:var(--mut);font-weight:400;font-size:14px}main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}h1{font-size:30px;line-height:1.3;margin:.2em 0 .4em}h2{font-size:22px;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.4em 0 .4em}a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card)}code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:.92em}.crumb{font-size:14px;color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:1.2em 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}.card:hover{border-color:var(--acc)}.card b{display:block;font-size:17px}.card small{color:var(--mut)}.t-ok,.t-mid,.t-no,.t-na{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:99px;border:1px solid currentColor;margin:2px 4px 2px 0;font-weight:600}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-no{color:var(--no)}.t-na{color:var(--mut)}.hero p{max-width:760px;color:var(--mut)}.stats{display:flex;gap:28px;flex-wrap:wrap;margin:1em 0}.stats div{font-size:14px;color:var(--mut)}.stats strong{display:block;font-size:30px;color:var(--fg)}.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:2.5em;font-size:15px}footer{color:var(--mut);font-size:13px;margin-top:3em}</style></head><body><header><div class=in><a href=index.html>制造业智能体应用调研</a><a class=s href=index.html#cats>14 类行业</a><a class=s href=index.html#ready>已有公开资料的方向</a></div></header><main><div class=crumb><a href=index.html>首页</a> / <a href=cat06.html>06 动力电池</a> / 宁德时代</div><h1>宁德时代（CATL）</h1><div><span class=t-mid>部分可做</span></div><h2>结论</h2>
+<p>有条件可做。官方产品手册和开放平台未查到；只取得第三方托管的 310Ah 储能电芯规格书（16页，中英双语，Rev 1.5，首发日期 2019/10/17），可做规格问答与选型对比，但必须先向 CATL 或授权经销商核对版本和有效性。</p>
+<h2>公开资料</h2>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>310Ah 电芯规格书（型号 001CB0Y0）</td>
+<td>[已打开核对] ，来源为 Shopify CDN（经销商），非官网。目录含术语定义（第4页）、适用范围与电性能指标（第5页）、充电模式（第6页）、放电模式及高低温容量（第7页）、电芯温升；BMS 相关内容在第4、8-12页；UN38.3、IEC 提及在第8页。页码为 PDF 页码，与「Page x of 16」可能相差1页</td>
+</tr>
+<tr>
+<td>280Ah、302Ah 规格书</td>
+<td>[搜索摘要] 280Ah 直链下载返回 404，未取得；302Ah 在 Victron 社区附件，未下载</td>
+</tr>
+<tr>
+<td>官网 catl.com 产品手册、白皮书</td>
+<td>[未查到]</td>
+</tr>
+<tr>
+<td>开放平台、BMS 通讯协议</td>
+<td>[未查到]</td>
+</tr>
+<tr>
+<td>年报、可持续发展报告</td>
+<td>[搜索摘要] 巨潮资讯网可下载，未打开</td>
+</tr>
+</tbody>
+</table>
+<h2>可做的智能体方向</h2>
+<ol>
+<li>电芯规格问答与选型智能体（部署选型类）：输入容量、温度范围、充放电倍率，输出规格书依据与页码；规格书之外的型号一律拒答。节点：需求结构化 -&gt; 型号过滤检索 -&gt; 证据判断 -&gt; 约束校验 -&gt; 输出。</li>
+<li>充放电条件检查智能体（配置联调类）：依据第6-7页充放电参数，对用户给出的充放电方案做缺项和超限提示，仅静态检查。</li>
+</ol>
+<h2>系统设想</h2>
+<p>「储能电芯规格书问答与选型平台」：集成商常在多份规格书之间人工比对；平台提供带页码问答、多型号对比、规格书版本管理。[常识推断]</p>
+<h2>限制与风险</h2>
+<p>规格书来自第三方且为2019年首发，可能不是现行版；无 BMS 故障诊断资料，不得编造故障码；不涉及电池拆解、高压操作；不得用其他品牌规格书替代；规格书表格多，提取后的数值需校验。</p>
+<h2>来源</h2>
+<ul>
+<li>
+<p>https://cdn.shopify.com/s/files/1/0559/0830/2937/files/CATL_310ah_Spec.pdf （第三方托管）</p>
+</li>
+<li>
+<p>https://www.imrbatteries.com/content/catl_280.pdf （下载404，未取得）</p>
+</li>
+</ul><div class=nav2><span></span><span><a href=c06_02.html>比亚迪弗迪电池 →</a></span></div><footer>本站内容依据公开资料整理，结论为整理者的判断，仅供参考；具体事实以各条目的证据标注和厂商官方资料为准。</footer></main></body></html>

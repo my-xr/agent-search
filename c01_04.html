@@ -1,0 +1,39 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>安川电机（YASKAWA MOTOMAN） · 制造业智能体应用调研</title><style>:root{--bg:#f6f4ef;--fg:#1d2327;--mut:#5d676e;--card:#fff;--line:#d9d4c7;--acc:#0b5d6b;--ok:#1f7a4d;--mid:#b26a00;--no:#7a7f85}@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e8e6df;--mut:#9aa5ab;--card:#1c2226;--line:#2f393f;--acc:#5cc2d1;--ok:#5fd09a;--mid:#e5a54b;--no:#9aa0a6}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}header .in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}header a{color:var(--fg);text-decoration:none;font-weight:600}header a.s{color:var(--mut);font-weight:400;font-size:14px}main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}h1{font-size:30px;line-height:1.3;margin:.2em 0 .4em}h2{font-size:22px;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.4em 0 .4em}a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card)}code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:.92em}.crumb{font-size:14px;color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:1.2em 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}.card:hover{border-color:var(--acc)}.card b{display:block;font-size:17px}.card small{color:var(--mut)}.t-ok,.t-mid,.t-no,.t-na{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:99px;border:1px solid currentColor;margin:2px 4px 2px 0;font-weight:600}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-no{color:var(--no)}.t-na{color:var(--mut)}.hero p{max-width:760px;color:var(--mut)}.stats{display:flex;gap:28px;flex-wrap:wrap;margin:1em 0}.stats div{font-size:14px;color:var(--mut)}.stats strong{display:block;font-size:30px;color:var(--fg)}.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:2.5em;font-size:15px}footer{color:var(--mut);font-size:13px;margin-top:3em}</style></head><body><header><div class=in><a href=index.html>制造业智能体应用调研</a><a class=s href=index.html#cats>14 类行业</a><a class=s href=index.html#ready>已有公开资料的方向</a></div></header><main><div class=crumb><a href=index.html>首页</a> / <a href=cat01.html>01 工业机器人本体</a> / 安川电机</div><h1>安川电机（YASKAWA MOTOMAN）</h1><div><span class=t-mid>部分可做</span></div><h2>结论</h2>
+<p>有条件可做。Smart Pendant 扩展 SDK 公开且有模拟示教器，可做不依赖真机的示教器侧智能体；报警历史读取接口未在已读页面中发现。</p>
+<h2>公开资料</h2>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smart Pendant Extension SDK 总览（Pendant API 与 Controller API，Thrift IDL，Java，OpenJDK，Debian 容器，总览页提到支持桌面运行与模拟示教器；模拟示教器是否可下载、是否需授权，以及 Smart Pendant 适用的机型范围，均 [未核实]）</td>
+<td>[已打开核对] developer.motoman.com/en/ext/overview</td>
+</tr>
+<tr>
+<td>Controller API 参考页</td>
+<td>[已打开核对] 关键词检索到 AlarmActive、ActiveAlarmsChange 等报警事件类型；未发现读取报警历史的函数，[未确认]</td>
+</tr>
+<tr>
+<td>MotoPlus SDK（C/C++，经下载门户分发）</td>
+<td>[搜索摘要]；授权方式 [未查到]</td>
+</tr>
+<tr>
+<td>SDK 源码与示例</td>
+<td>[搜索摘要] GitHub 上有 SmartPendantSDK；抓取失败，[未核实]</td>
+</tr>
+</tbody>
+</table>
+<h2>可做的智能体方向</h2>
+<ol>
+<li>示教器侧报警助手（故障诊断类）：以扩展 App 订阅报警事件，调用平台接口给出解释；节点：事件接收 -&gt; 检索 -&gt; 证据判断 -&gt; 输出。依赖报警手册。</li>
+<li>作业程序检查智能体（编程调试类）：读取 INFORM 作业文本（导入文件），检查常见问题；只读，不写回。</li>
+<li>新手实训考核智能体（培训考核类）：基于模拟示教器生成练习题。</li>
+</ol>
+<h2>系统设想</h2>
+<p>「Smart Pendant 智能运维助手平台」：把智能体放到示教器上直接问答，降低现场查手册成本。[常识推断]</p>
+<h2>限制与风险</h2>
+<p>报警手册获取 [未确认]；扩展以 Java 为主，需熟悉 Java；示教器扩展只做界面与只读，不调用运动接口。</p><div class=nav2><span><a href=c01_03.html>← 发那科</a></span><span><a href=c01_05.html>ABB机器人 →</a></span></div><footer>本站内容依据公开资料整理，结论为整理者的判断，仅供参考；具体事实以各条目的证据标注和厂商官方资料为准。</footer></main></body></html>

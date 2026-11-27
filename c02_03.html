@@ -1,0 +1,51 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>越疆（Dobot） · 制造业智能体应用调研</title><style>:root{--bg:#f6f4ef;--fg:#1d2327;--mut:#5d676e;--card:#fff;--line:#d9d4c7;--acc:#0b5d6b;--ok:#1f7a4d;--mid:#b26a00;--no:#7a7f85}@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e8e6df;--mut:#9aa5ab;--card:#1c2226;--line:#2f393f;--acc:#5cc2d1;--ok:#5fd09a;--mid:#e5a54b;--no:#9aa0a6}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}header .in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}header a{color:var(--fg);text-decoration:none;font-weight:600}header a.s{color:var(--mut);font-weight:400;font-size:14px}main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}h1{font-size:30px;line-height:1.3;margin:.2em 0 .4em}h2{font-size:22px;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.4em 0 .4em}a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card)}code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:.92em}.crumb{font-size:14px;color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:1.2em 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}.card:hover{border-color:var(--acc)}.card b{display:block;font-size:17px}.card small{color:var(--mut)}.t-ok,.t-mid,.t-no,.t-na{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:99px;border:1px solid currentColor;margin:2px 4px 2px 0;font-weight:600}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-no{color:var(--no)}.t-na{color:var(--mut)}.hero p{max-width:760px;color:var(--mut)}.stats{display:flex;gap:28px;flex-wrap:wrap;margin:1em 0}.stats div{font-size:14px;color:var(--mut)}.stats strong{display:block;font-size:30px;color:var(--fg)}.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:2.5em;font-size:15px}footer{color:var(--mut);font-size:13px;margin-top:3em}</style></head><body><header><div class=in><a href=index.html>制造业智能体应用调研</a><a class=s href=index.html#cats>14 类行业</a><a class=s href=index.html#ready>已有公开资料的方向</a></div></header><main><div class=crumb><a href=index.html>首页</a> / <a href=cat02.html>02 协作机器人与SCARA</a> / 越疆Dobot</div><h1>越疆（Dobot）</h1><div><span class=t-mid>部分可做</span></div><h2>结论</h2>
+<p>有条件可做。DobotStudio Pro 用户指南（V4.7.0，2025-10-14，406页）已核对，含报警、Lua 脚本、Blockly、Modbus 章节；但指南面向 CR 30H 系列，且不含完整报警码表，TCP/IP 远程控制指南未取得。</p>
+<h2>公开资料</h2>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DobotStudio Pro 用户指南 V4.7.0（CR 30H）</td>
+<td>[已打开核对]</td>
+</tr>
+<tr>
+<td>报警：日志界面第36页；报警等级与处理方式第71页（等级0、1、5、10、11、15；类型 Fault、Abnormal、Error；处理含停止、使能关闭、断电）；清除报警第72页</td>
+<td>[已打开核对] 页面显示等级、时间、错误码、类型、描述、建议方案，但码表本身不在指南中，[未确认]</td>
+</tr>
+<tr>
+<td>Modbus：附录A 寄存器定义第189页（线圈、触点、输入、保持寄存器）；Modbus 指令第378页</td>
+<td>[已打开核对]</td>
+</tr>
+<tr>
+<td>Lua 脚本指令与 Blockly</td>
+<td>[已打开核对] 关键词出现在多章，如第283页以后集中；具体章节未逐页核对</td>
+</tr>
+<tr>
+<td>TCP/IP 远程控制接口指南</td>
+<td>[未查到] 指南第14页称需到官网 Download Center 检索；GitHub 仓库抓取失败</td>
+</tr>
+<tr>
+<td>仿真环境</td>
+<td>[未查到] 关键词检索指南无仿真章节</td>
+</tr>
+</tbody>
+</table>
+<h2>可做的智能体方向</h2>
+<ol>
+<li>报警解释助手（故障诊断类）：输入报警等级与错误码，对照第71页等级表解释处理方式；码级说明缺失时明确拒答。</li>
+<li>Lua 脚本助手（编程调试类）：依据脚本指令章节检查和解释脚本，仅静态检查，不下发。</li>
+<li>Modbus 联调清单智能体（配置联调类）：依据附录A 校验寄存器配置。</li>
+</ol>
+<h2>系统设想</h2>
+<p>「Dobot 协作机器人脚本与联调助手平台」：教育与集成场景常用 Blockly 与 Lua，联调易错；平台提供脚本检查、寄存器配置核对与题库。 [常识推断]</p>
+<h2>限制与风险</h2>
+<p>指南面向 CR 30H，其他型号需另取；无码表则报警助手只能做等级级解释；固件版本差异（搜索摘要中两处对 TCP/IP 最低版本写法不一致）；只读。</p>
+<h2>来源</h2>
+<ul>
+<li>https://a.storyblok.com/f/298593/x/b0023b1862/dobotstudio-pro-user-guide_v4-7-0_20251014_en.pdf</li>
+</ul><div class=nav2><span><a href=c02_02.html>← 节卡JAKA</a></span><span><a href=c02_04.html>珞石Rokae →</a></span></div><footer>本站内容依据公开资料整理，结论为整理者的判断，仅供参考；具体事实以各条目的证据标注和厂商官方资料为准。</footer></main></body></html>

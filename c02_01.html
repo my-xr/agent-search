@@ -1,0 +1,48 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>优傲（Universal Robots） · 制造业智能体应用调研</title><style>:root{--bg:#f6f4ef;--fg:#1d2327;--mut:#5d676e;--card:#fff;--line:#d9d4c7;--acc:#0b5d6b;--ok:#1f7a4d;--mid:#b26a00;--no:#7a7f85}@media (prefers-color-scheme:dark){:root{--bg:#14181b;--fg:#e8e6df;--mut:#9aa5ab;--card:#1c2226;--line:#2f393f;--acc:#5cc2d1;--ok:#5fd09a;--mid:#e5a54b;--no:#9aa0a6}}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 system-ui,-apple-system,Segoe UI,PingFang SC,Microsoft YaHei,sans-serif}header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}header .in{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}header a{color:var(--fg);text-decoration:none;font-weight:600}header a.s{color:var(--mut);font-weight:400;font-size:14px}main{max-width:1040px;margin:0 auto;padding:28px 20px 60px}h1{font-size:30px;line-height:1.3;margin:.2em 0 .4em}h2{font-size:22px;margin:1.8em 0 .5em;padding-top:.4em;border-top:1px solid var(--line)}h3{font-size:18px;margin:1.4em 0 .4em}a{color:var(--acc)}table{border-collapse:collapse;width:100%;margin:1em 0;font-size:14.5px;display:block;overflow-x:auto}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card)}code{background:var(--card);padding:1px 5px;border-radius:4px;font-size:.92em}.crumb{font-size:14px;color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:1.2em 0}.card{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--fg)}.card:hover{border-color:var(--acc)}.card b{display:block;font-size:17px}.card small{color:var(--mut)}.t-ok,.t-mid,.t-no,.t-na{display:inline-block;font-size:12.5px;padding:1px 9px;border-radius:99px;border:1px solid currentColor;margin:2px 4px 2px 0;font-weight:600}.t-ok{color:var(--ok)}.t-mid{color:var(--mid)}.t-no{color:var(--no)}.t-na{color:var(--mut)}.hero p{max-width:760px;color:var(--mut)}.stats{display:flex;gap:28px;flex-wrap:wrap;margin:1em 0}.stats div{font-size:14px;color:var(--mut)}.stats strong{display:block;font-size:30px;color:var(--fg)}.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:2.5em;font-size:15px}footer{color:var(--mut);font-size:13px;margin-top:3em}</style></head><body><header><div class=in><a href=index.html>制造业智能体应用调研</a><a class=s href=index.html#cats>14 类行业</a><a class=s href=index.html#ready>已有公开资料的方向</a></div></header><main><div class=crumb><a href=index.html>首页</a> / <a href=cat02.html>02 协作机器人与SCARA</a> / 优傲UR</div><h1>优傲（Universal Robots）</h1><div><span class=t-ok>资料充分</span></div><h2>结论</h2>
+<p>可做。错误码目录官方公开，已整份核对，结构为错误码、EXPLANATION、SUGGESTION，适合做带出处的诊断智能体。URScript 与服务手册只有搜索摘要，编程类智能体以后者到手为前提。</p>
+<h2>公开资料</h2>
+<table>
+<thead>
+<tr>
+<th>资料</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Error Codes Directory（All Robots，5.26 版，174页）</td>
+<td>[已打开核对] ；目录第5页起；第1章为 CB3 及更早机型（C1 至 C255 类），第2章起为 C 加数字加 A 加数字的细分码，如 C285A11、C748A5</td>
+</tr>
+<tr>
+<td>错误码条目格式</td>
+<td>[已打开核对] 如第60页 C222A4：EXPLANATION 与 SUGGESTION；CB3 部分多数条目只写「在 myUR 新建工单」，信息量较少</td>
+</tr>
+<tr>
+<td>URScript Script Directory、服务手册、PolyScope 5 与 PolyScope X 软件手册</td>
+<td>[搜索摘要] 官方下载页存在；未下载</td>
+</tr>
+<tr>
+<td>PolyScope X 10.15 页面提供 Error Codes JSON 文件</td>
+<td>[搜索摘要] 未打开，可作结构化入库来源，[未核实]</td>
+</tr>
+</tbody>
+</table>
+<h2>可做的智能体方向</h2>
+<ol>
+<li>错误码诊断智能体（故障诊断类）：输入错误码或日志片段，输出解释与建议，附目录页码；节点：码解析 -&gt; 版本过滤检索 -&gt; 证据判断 -&gt; 建议 -&gt; 权限守卫。CB3 码因内容少，应明确提示信息有限。</li>
+<li>URScript 审查智能体（编程调试类）：输入脚本文本，对照 URScript 目录检查函数用法；仅静态检查。依赖 URScript 目录下载，[未核实]。</li>
+<li>新人培训考核智能体（培训考核类）：基于错误码生成故障案例题；评分只对照目录。</li>
+</ol>
+<h2>系统设想</h2>
+<p>「UR 机器人故障诊断与培训平台」：集成商与新人常在多版本控制器间混淆错误码，平台提供带页码的诊断、工单与题库管理。 [常识推断]</p>
+<h2>限制与风险</h2>
+<p>全英文资料，开发者需读英文手册；错误码目录按软件版本更新，需记录版本；CB3 条目内容少；不得用其他品牌错误码替代；只读，不向机器人下发程序。</p>
+<h2>来源</h2>
+<ul>
+<li>
+<p>https://www.universal-robots.com/manuals/EN/PDF/Shared/ErrorCodes/ErrorCodes.pdf</p>
+</li>
+<li>
+<p>https://www.universal-robots.com/manuals/latest/en/html/ps5/service</p>
+</li>
+</ul><div class=nav2><span></span><span><a href=c02_02.html>节卡JAKA →</a></span></div><footer>本站内容依据公开资料整理，结论为整理者的判断，仅供参考；具体事实以各条目的证据标注和厂商官方资料为准。</footer></main></body></html>
